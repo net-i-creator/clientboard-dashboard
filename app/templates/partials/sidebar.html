@@ -1,0 +1,36 @@
+<aside class="sidebar" id="app-sidebar">
+  <div class="brand-row">
+    <a class="brand" href="/dashboard">
+      <span class="brand-mark">CB</span>
+      <span class="brand-copy">
+        <strong>ClientBoard</strong>
+        <small>операционный CRM</small>
+      </span>
+    </a>
+    <button class="sidebar-toggle" type="button" data-toggle-sidebar aria-label="Свернуть меню">‹</button>
+  </div>
+
+  <nav class="nav-stack" aria-label="Основная навигация">
+    <a class="nav-item {% if active_page == 'dashboard' %}active{% endif %}" href="/dashboard">
+      <i>О</i><span>Обзор</span><small>{{ metrics.open_leads }}</small>
+    </a>
+    <a class="nav-item {% if active_page == 'pipeline' %}active{% endif %}" href="/pipeline">
+      <i>В</i><span>Воронка</span><small>{{ metrics.estimate_value|compact_money }}</small>
+    </a>
+    <a class="nav-item {% if active_page == 'clients' %}active{% endif %}" href="/clients">
+      <i>К</i><span>Клиенты</span><small>{{ metrics.total_clients }}</small>
+    </a>
+    <a class="nav-item {% if active_page == 'followups' %}active{% endif %}" href="/follow-ups">
+      <i>Д</i><span>Дела</span><small>{{ metrics.followups_due }}</small>
+    </a>
+    <a class="nav-item {% if active_page == 'demo' %}active{% endif %}" href="/demo">
+      <i>i</i><span>Демо</span><small>local</small>
+    </a>
+  </nav>
+
+  <div class="sidebar-note">
+    <span>Сегодня в фокусе</span>
+    <strong>{{ metrics.high_priority }}</strong>
+    <p>заявки с высоким приоритетом в активной работе.</p>
+  </div>
+</aside>

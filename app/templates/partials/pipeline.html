@@ -1,0 +1,41 @@
+<div class="pipeline-board" data-pipeline-board>
+  {% for status in statuses %}
+  <section class="pipeline-column" data-status="{{ status }}">
+    <div class="column-heading">
+      <div>
+        <span>{{ status_labels[status] }}</span>
+        <small data-column-subtitle>{{ pipeline[status]|length }} заявок</small>
+      </div>
+      <strong data-column-count>{{ pipeline[status]|length }}</strong>
+    </div>
+    <div class="card-stack" data-dropzone="{{ status }}">
+      {% for client in pipeline[status] %}
+      <article class="client-card priority-{{ client.priority }}" draggable="true" data-client-id="{{ client.id }}" data-budget="{{ client.budget or 0 }}">
+        <button class="card-open" type="button" data-client-id="{{ client.id }}">
+          <span class="card-topline">
+            <strong>{{ client.name }}</strong>
+            <small>{{ client.budget|money }}</small>
+          </span>
+          <span class="service-line">{{ client.service }}</span>
+          <span class="card-meta">
+            <span class="source-pill">{{ source_labels[client.source] }}</span>
+            <span class="priority-pill priority-{{ client.priority }}">{{ priority_labels[client.priority] }}</span>
+          </span>
+          <span class="next-action">{{ client.next_action }}</span>
+        </button>
+        <form class="inline-status-form" action="/clients/{{ client.id }}/status" method="post">
+          <span>Переместить</span>
+          <select name="status" aria-label="Изменить статус для {{ client.name }}">
+            {% for option in statuses %}
+            <option value="{{ option }}" {% if client.status == option %}selected{% endif %}>{{ status_labels[option] }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </article>
+      {% else %}
+      <div class="empty-column">Пока нет заявок</div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

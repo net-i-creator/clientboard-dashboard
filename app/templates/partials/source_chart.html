@@ -1,0 +1,9 @@
+<div class="source-grid">
+  {% for segment in source_chart %}
+  <div class="source-tile">
+    <span>{{ source_labels[segment.key] }}</span>
+    <strong>{{ segment.count }}</strong>
+    <div class="mini-track"><i style="width: {{ [segment.percent, 3]|max }}%"></i></div>
+  </div>
+  {% endfor %}
+</div>

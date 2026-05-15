@@ -1,0 +1,97 @@
+<div class="drawer-backdrop" data-close-drawers hidden></div>
+
+<aside class="drawer" id="add-client-drawer" aria-hidden="true" aria-label="Быстро добавить клиента">
+  <div class="drawer-header">
+    <div>
+      <p class="eyebrow">Новая заявка</p>
+      <h2>Быстро добавить</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-drawers aria-label="Закрыть">×</button>
+  </div>
+  <form class="drawer-form" id="add-client-form" action="/clients" method="post">
+    <div class="form-grid">
+      <label>Имя<input name="name" required placeholder="Мария Соколова"></label>
+      <label>Контакт<input name="contact" required placeholder="+7 900 555-11-22"></label>
+      <label>Источник
+        <select name="source">
+          {% for source in sources %}
+          <option value="{{ source }}">{{ source_labels[source] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Услуга<input name="service" required placeholder="Смета на ремонт кухни"></label>
+      <label>Статус
+        <select name="status">
+          {% for status in statuses %}
+          <option value="{{ status }}">{{ status_labels[status] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Приоритет
+        <select name="priority">
+          {% for priority in priorities %}
+          <option value="{{ priority }}">{{ priority_labels[priority] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Бюджет<input name="budget" inputmode="numeric" placeholder="250000"></label>
+      <label>Дата следующего действия<input name="next_action_date" type="date"></label>
+    </div>
+    <label>Следующее действие<input name="next_action" placeholder="Отправить смету и согласовать дату"></label>
+    <label>Заметки<textarea name="notes" rows="4" placeholder="Короткий контекст для менеджера перед следующим касанием."></textarea></label>
+    <div class="form-errors" id="add-client-errors" hidden></div>
+    <button class="primary-button full-width" type="submit">Сохранить клиента</button>
+  </form>
+</aside>
+
+<aside class="drawer" id="followup-drawer" aria-hidden="true" aria-label="Новое дело">
+  <div class="drawer-header">
+    <div>
+      <p class="eyebrow">Следующее действие</p>
+      <h2>Новое дело</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-drawers aria-label="Закрыть">×</button>
+  </div>
+  <form class="drawer-form" id="followup-form" action="/follow-ups" method="post">
+    <label>Клиент
+      <select name="client_id" required>
+        <option value="">Выберите клиента</option>
+        {% for client in all_clients if client.status not in ("won", "lost") %}
+        <option value="{{ client.id }}">{{ client.name }} · {{ client.service }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Дело<input name="next_action" required placeholder="Позвонить и согласовать дату замера"></label>
+    <div class="form-grid">
+      <label>Дата<input name="next_action_date" type="date" required></label>
+      <label>Приоритет
+        <select name="priority">
+          <option value="">Не менять</option>
+          {% for priority in priorities %}
+          <option value="{{ priority }}">{{ priority_labels[priority] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="form-errors" id="followup-errors" hidden></div>
+    <button class="primary-button full-width" type="submit">Сохранить дело</button>
+  </form>
+</aside>
+
+<aside class="drawer detail-drawer" id="client-detail-drawer" aria-hidden="true" aria-label="Карточка клиента">
+  <div class="drawer-header">
+    <div>
+      <p class="eyebrow">Карточка клиента</p>
+      <h2 id="detail-title">Детали</h2>
+    </div>
+    <button class="icon-button" type="button" data-close-drawers aria-label="Закрыть">×</button>
+  </div>
+  <div id="client-detail-region" class="detail-region">
+    <div class="empty-state">
+      <strong>Выберите клиента</strong>
+      <p>Откройте карточку из списка, воронки или задач, чтобы увидеть детали и изменить статус.</p>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

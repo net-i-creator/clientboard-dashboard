@@ -1,0 +1,22 @@
+<section class="kpi-grid" aria-label="Ключевые показатели">
+  <article class="kpi-card">
+    <span>Открытые заявки</span>
+    <strong>{{ metrics.open_leads }}</strong>
+    <small>активных разговоров</small>
+  </article>
+  <article class="kpi-card accent-amber">
+    <span>Дела на сегодня</span>
+    <strong>{{ metrics.followups_due }}</strong>
+    <small>сегодня или уже просрочены</small>
+  </article>
+  <article class="kpi-card accent-blue">
+    <span>Сумма в работе</span>
+    <strong>{{ metrics.estimate_value|money }}</strong>
+    <small>потенциал активной воронки</small>
+  </article>
+  <article class="kpi-card accent-green">
+    <span>Выиграно за месяц</span>
+    <strong>{{ metrics.won_this_month|money }}</strong>
+    <small>закрытые успешные заявки</small>
+  </article>
+</section>

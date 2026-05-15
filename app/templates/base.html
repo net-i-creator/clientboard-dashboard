@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ClientBoard Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}?v=20260514">
+  </head>
+  <body>
+    {% block body %}{% endblock %}
+    <script src="{{ url_for('static', path='js/main.js') }}?v=20260514-move"></script>
+  </body>
+</html>

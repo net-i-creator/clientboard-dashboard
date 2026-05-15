@@ -1,0 +1,32 @@
+<div class="client-table" role="table" aria-label="Клиенты">
+  <div class="table-row table-head" role="row">
+    <span>Клиент</span>
+    <span>Услуга</span>
+    <span>Статус</span>
+    <span>Следующее действие</span>
+    <span>Бюджет</span>
+  </div>
+  {% for client in clients %}
+  <button class="table-row table-button" type="button" role="row" data-client-id="{{ client.id }}">
+    <span>
+      <strong>{{ client.name }}</strong>
+      <small>{{ client.contact }}</small>
+    </span>
+    <span>
+      {{ client.service }}
+      <small>{{ source_labels[client.source] }} · {{ priority_labels[client.priority] }}</small>
+    </span>
+    <span><mark class="status-badge status-{{ client.status }}">{{ status_labels[client.status] }}</mark></span>
+    <span>
+      {{ client.next_action }}
+      <small>{{ client.next_action_date or "Дата не задана" }}</small>
+    </span>
+    <span>{{ client.budget|money }}</span>
+  </button>
+  {% else %}
+  <div class="empty-state wide-empty">
+    <strong>Ничего не найдено</strong>
+    <p>Измените запрос или сбросьте фильтры, чтобы вернуть список клиентов.</p>
+  </div>
+  {% endfor %}
+</div>

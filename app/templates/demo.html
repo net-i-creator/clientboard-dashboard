@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  <main class="workspace">
+    <header class="page-hero compact-hero">
+      <div>
+        <p class="eyebrow">Локальный режим</p>
+        <h1>Демо-режим</h1>
+        <p class="hero-copy">Честная локальная версия: SQLite на диске, демо-данные при первом запуске и никаких скрытых интеграций.</p>
+      </div>
+      <button class="primary-button" type="button" data-open-drawer="add-client-drawer">Добавить запись</button>
+    </header>
+
+    <section class="demo-grid">
+      <article class="panel demo-card">
+        <p class="eyebrow">Данные</p>
+        <h2>SQLite на локальной машине</h2>
+        <p>База создается при запуске в <code>data/clientboard.db</code>. Если таблица пустая, приложение добавляет реалистичные демо-заявки.</p>
+      </article>
+      <article class="panel demo-card demo-card-accent">
+        <p class="eyebrow">Чистый демо-набор</p>
+        <h2>Как пересоздать данные</h2>
+        <p>Остановите сервер, удалите <code>data/clientboard.db</code> и запустите приложение снова. Пользовательские данные не удаляются автоматически.</p>
+      </article>
+      <article class="panel demo-card">
+        <p class="eyebrow">Границы v2</p>
+        <h2>Без скрытых интеграций</h2>
+        <p>Нет авторизации, Telegram, внешних API, фоновых задач или искусственного интеллекта. Все действия видны и сохраняются локально.</p>
+      </article>
+      <article class="panel demo-card">
+        <p class="eyebrow">Проверка</p>
+        <h2>Что можно протестировать</h2>
+        <p>Добавьте клиента, перенесите карточку в воронке, откройте детали, измените приоритет и проверьте сохранение после обновления страницы.</p>
+      </article>
+    </section>
+  </main>
+</div>
+{% include "partials/drawers.html" %}
+{% endblock %}

@@ -1,0 +1,13 @@
+<div class="chart-stack">
+  {% for segment in status_chart %}
+  <div class="chart-row">
+    <div class="chart-label">
+      <span>{{ status_labels[segment.key] }}</span>
+      <small>{{ segment.count }} · {{ segment.value|money }}</small>
+    </div>
+    <div class="chart-track">
+      <span class="chart-fill status-fill-{{ segment.key }}" style="width: {{ [segment.percent, 4]|max }}%"></span>
+    </div>
+  </div>
+  {% endfor %}
+</div>

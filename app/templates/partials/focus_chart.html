@@ -1,0 +1,26 @@
+<div class="focus-grid">
+  <div class="focus-block">
+    <span class="panel-meta">Срочность дел</span>
+    {% for segment in urgency_chart %}
+    <div class="chart-row compact-chart-row">
+      <div class="chart-label">
+        <span>{{ segment.label }}</span>
+        <small>{{ segment.count }}</small>
+      </div>
+      <div class="chart-track">
+        <span class="chart-fill urgency-{{ segment.key }}" style="width: {{ [segment.percent, 4]|max }}%"></span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="focus-block">
+    <span class="panel-meta">Приоритеты</span>
+    {% for segment in priority_chart %}
+    <div class="priority-mix-row">
+      <span class="priority-pill priority-{{ segment.key }}">{{ priority_labels[segment.key] }}</span>
+      <strong>{{ segment.count }}</strong>
+      <small>{{ segment.percent }}%</small>
+    </div>
+    {% endfor %}
+  </div>
+</div>

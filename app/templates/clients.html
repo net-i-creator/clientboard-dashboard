@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  <main class="workspace">
+    <header class="page-hero compact-hero">
+      <div>
+        <p class="eyebrow">Клиентская база</p>
+        <h1>Клиенты</h1>
+        <p class="hero-copy">Чистая база заявок: быстрый поиск, понятные фильтры и карточка клиента в одном движении.</p>
+      </div>
+      <button class="primary-button" type="button" data-open-drawer="add-client-drawer">Быстро добавить</button>
+    </header>
+
+    <section class="panel clients-workspace">
+      <div class="workspace-subhead">
+        <div>
+          <h2>Список клиентов</h2>
+          <p>Найдите заявку по имени, услуге, телефону или заметке. Фильтры обновляют список сразу.</p>
+        </div>
+        <span>{{ clients|length }} в текущей выборке</span>
+      </div>
+      <form class="filter-toolbar" id="client-filter-form" action="/clients" method="get">
+        <label class="search-field" for="global-search">
+          <span>Поиск</span>
+          <input id="global-search" name="q" type="search" value="{{ q }}" placeholder="Имя, услуга, контакт или заметка">
+        </label>
+        <label>
+          <span>Статус</span>
+          <select name="status_filter" id="status-filter">
+            <option value="">Все статусы</option>
+            {% for status in statuses %}
+            <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status_labels[status] }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <span>Приоритет</span>
+          <select name="priority_filter" id="priority-filter">
+            <option value="">Все приоритеты</option>
+            {% for priority in priorities %}
+            <option value="{{ priority }}" {% if selected_priority == priority %}selected{% endif %}>{{ priority_labels[priority] }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <span>Источник</span>
+          <select name="source_filter" id="source-filter">
+            <option value="">Все источники</option>
+            {% for source in sources %}
+            <option value="{{ source }}" {% if selected_source == source %}selected{% endif %}>{{ source_labels[source] }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <a class="ghost-button clear-button" href="/clients">Сбросить</a>
+      </form>
+      <div id="client-list-region">
+        {% include "partials/client_list.html" %}
+      </div>
+    </section>
+  </main>
+</div>
+{% include "partials/drawers.html" %}
+{% endblock %}

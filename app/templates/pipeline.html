@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  <main class="workspace">
+    <header class="page-hero compact-hero">
+      <div>
+        <p class="eyebrow">Воронка</p>
+        <h1>Воронка заявок</h1>
+        <p class="hero-copy">Большая рабочая доска для менеджера: перетаскивайте карточки между этапами или меняйте статус внутри карточки.</p>
+      </div>
+      <button class="primary-button" type="button" data-open-drawer="add-client-drawer">Новая заявка</button>
+    </header>
+
+    <section class="pipeline-summary" aria-label="Сводка по воронке">
+      {% for status in statuses %}
+      <article class="mini-stat status-summary-card status-summary-{{ status }}" data-summary-status="{{ status }}" data-summary-value="{{ status_totals[status] }}">
+        <span>{{ status_labels[status] }}</span>
+        <strong>{{ pipeline[status]|length }}</strong>
+        <small>{{ status_totals[status]|money }}</small>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="panel board-panel">
+      {% include "partials/pipeline.html" %}
+    </section>
+  </main>
+</div>
+{% include "partials/drawers.html" %}
+{% endblock %}

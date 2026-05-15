@@ -1,0 +1,16 @@
+<div class="value-breakdown">
+  <div class="stacked-bar" aria-label="Разбор суммы по состоянию">
+    {% for segment in value_chart %}
+    <span class="value-fill value-{{ segment.key }}" style="width: {{ [segment.percent, 3]|max }}%"></span>
+    {% endfor %}
+  </div>
+  <div class="value-list">
+    {% for segment in value_chart %}
+    <div class="value-row">
+      <span><i class="value-dot value-{{ segment.key }}"></i>{{ segment.label }}</span>
+      <strong>{{ segment.value|money }}</strong>
+      <small>{{ segment.percent }}%</small>
+    </div>
+    {% endfor %}
+  </div>
+</div>

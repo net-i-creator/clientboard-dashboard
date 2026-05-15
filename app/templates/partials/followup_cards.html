@@ -1,0 +1,22 @@
+<div class="task-stack">
+  {% for client in lane_clients %}
+  <article class="task-card priority-{{ client.priority }}">
+    <button class="task-open" type="button" data-client-id="{{ client.id }}">
+      <span class="status-dot status-{{ client.status }}"></span>
+      <span>
+        <strong>{{ client.next_action }}</strong>
+        <small>{{ client.next_action_date }} · {{ client.name }} · {{ client.service }}</small>
+      </span>
+      <mark class="priority-chip priority-{{ client.priority }}">{{ priority_labels[client.priority] }}</mark>
+    </button>
+    <form class="followup-complete-form" action="/clients/{{ client.id }}/follow-up/complete" method="post">
+      <button class="complete-task-button" type="submit">Завершить</button>
+    </form>
+  </article>
+  {% else %}
+  <div class="empty-state">
+    <strong>Здесь спокойно</strong>
+    <p>Нет задач в этой группе.</p>
+  </div>
+  {% endfor %}
+</div>

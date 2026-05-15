@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  <main class="workspace">
+    <header class="page-hero compact-hero">
+      <div>
+        <p class="eyebrow">Операционный день</p>
+        <h1>Следующие действия</h1>
+        <p class="hero-copy">Рабочая очередь для звонков, уточнений, отправки смет и контрольных касаний. Сначала просрочка, потом сегодняшний фокус.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="ghost-button" href="/pipeline">Проверить воронку</a>
+        <button class="primary-button" type="button" data-open-drawer="followup-drawer">Новое дело</button>
+      </div>
+    </header>
+
+    <section class="followups-grid">
+      <article class="panel task-lane danger-lane">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Просрочено</p>
+            <h2>Нужно закрыть первым</h2>
+          </div>
+          <strong class="count-pill">{{ followup_groups.overdue|length }}</strong>
+        </div>
+        {% set lane_clients = followup_groups.overdue %}
+        {% include "partials/followup_cards.html" %}
+      </article>
+
+      <article class="panel task-lane">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Сегодня</p>
+            <h2>Дела на сегодня</h2>
+          </div>
+          <strong class="count-pill">{{ followup_groups.today|length }}</strong>
+        </div>
+        {% set lane_clients = followup_groups.today %}
+        {% include "partials/followup_cards.html" %}
+      </article>
+
+      <article class="panel task-lane">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Ближайшие дни</p>
+            <h2>Запланировано</h2>
+          </div>
+          <strong class="count-pill">{{ followup_groups.upcoming|length }}</strong>
+        </div>
+        {% set lane_clients = followup_groups.upcoming %}
+        {% include "partials/followup_cards.html" %}
+      </article>
+    </section>
+  </main>
+</div>
+{% include "partials/drawers.html" %}
+{% endblock %}

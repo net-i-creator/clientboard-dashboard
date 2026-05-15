@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+  <main class="workspace">
+    <header class="page-hero">
+      <div>
+        <p class="eyebrow">ClientBoard · рабочий день</p>
+        <h1>Обзор заявок</h1>
+        <p class="hero-copy">Спокойная сводка для владельца: деньги в работе, срочные касания, источники заявок и последние изменения без лишнего шума.</p>
+        <div class="header-metrics" aria-label="Ключевые показатели">
+          <span><strong>{{ metrics.open_leads }}</strong> Открытые заявки</span>
+          <span><strong>{{ metrics.followups_due }}</strong> Дела на сегодня</span>
+          <span><strong>{{ metrics.estimate_value|money }}</strong> В работе</span>
+          <span><strong>{{ metrics.won_this_month|money }}</strong> Выиграно</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="ghost-button" href="/clients">Найти клиента</a>
+        <button class="primary-button" type="button" data-open-drawer="add-client-drawer">Быстро добавить</button>
+      </div>
+    </header>
+
+    <section class="dashboard-grid">
+      <article class="panel analytics-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Аналитика</p>
+            <h2>Воронка по статусам</h2>
+            <small>Количество заявок и сумма по каждому этапу</small>
+          </div>
+          <a class="text-link" href="/pipeline">Открыть воронку</a>
+        </div>
+        {% include "partials/status_chart.html" %}
+      </article>
+
+      <article class="panel analytics-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Источники</p>
+            <h2>Откуда приходят заявки</h2>
+            <small>Помогает увидеть, что реально кормит воронку</small>
+          </div>
+        </div>
+        {% include "partials/source_chart.html" %}
+      </article>
+
+      <article class="panel analytics-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Деньги</p>
+            <h2>Разбор суммы</h2>
+            <small>Сколько сейчас в работе, выиграно и потеряно</small>
+          </div>
+        </div>
+        {% include "partials/value_chart.html" %}
+      </article>
+
+      <article class="panel analytics-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Фокус</p>
+            <h2>Нагрузка по делам</h2>
+            <small>Срочность касаний и приоритет активных заявок</small>
+          </div>
+          <a class="text-link" href="/follow-ups">К делам</a>
+        </div>
+        {% include "partials/focus_chart.html" %}
+      </article>
+
+      <article class="panel followup-preview">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Сегодня</p>
+            <h2>Следующие действия</h2>
+            <small>Ближайшие касания, отсортированные по дате</small>
+          </div>
+          <a class="text-link" href="/follow-ups">Все дела</a>
+        </div>
+        <div class="task-stack">
+          {% for client in followups[:4] %}
+          <button class="task-card" type="button" data-client-id="{{ client.id }}">
+            <span class="status-dot status-{{ client.status }}"></span>
+            <span>
+              <strong>{{ client.next_action }}</strong>
+              <small>{{ client.name }} · {{ client.next_action_date }}</small>
+            </span>
+          </button>
+          {% endfor %}
+        </div>
+      </article>
+
+      <article class="panel recent-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Последние изменения</p>
+            <h2>Недавние клиенты</h2>
+            <small>Записи, которые менялись последними</small>
+          </div>
+          <a class="text-link" href="/clients">К списку</a>
+        </div>
+        <div class="recent-list">
+          {% for client in recent_clients %}
+          <button class="recent-row" type="button" data-client-id="{{ client.id }}">
+            <span>
+              <strong>{{ client.name }}</strong>
+              <small>{{ client.service }}</small>
+            </span>
+            <mark class="status-badge status-{{ client.status }}">{{ status_labels[client.status] }}</mark>
+          </button>
+          {% endfor %}
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+{% include "partials/drawers.html" %}
+{% endblock %}

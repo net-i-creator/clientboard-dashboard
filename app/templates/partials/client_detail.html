@@ -1,0 +1,63 @@
+<article class="detail-card">
+  <div class="detail-hero">
+    <div>
+      <h3>{{ client.name }}</h3>
+      <p>{{ client.service }}</p>
+    </div>
+    <mark class="status-badge status-{{ client.status }}">{{ status_labels[client.status] }}</mark>
+  </div>
+
+  <dl class="detail-list">
+    <div>
+      <dt>Контакт</dt>
+      <dd>{{ client.contact }}</dd>
+    </div>
+    <div>
+      <dt>Источник</dt>
+      <dd>{{ source_labels[client.source] }}</dd>
+    </div>
+    <div>
+      <dt>Бюджет</dt>
+      <dd>{{ client.budget|money }}</dd>
+    </div>
+    <div>
+      <dt>Следующее действие</dt>
+      <dd>{{ client.next_action }}{% if client.next_action_date %} · {{ client.next_action_date }}{% endif %}</dd>
+    </div>
+  </dl>
+
+  <div class="detail-actions">
+    <form class="detail-update-form" action="/clients/{{ client.id }}/status" method="post">
+      <label>Статус
+        <select name="status">
+          {% for status in statuses %}
+          <option value="{{ status }}" {% if client.status == status %}selected{% endif %}>{{ status_labels[status] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </form>
+    <form class="detail-update-form" action="/clients/{{ client.id }}/priority" method="post">
+      <label>Приоритет
+        <select name="priority">
+          {% for priority in priorities %}
+          <option value="{{ priority }}" {% if client.priority == priority %}selected{% endif %}>{{ priority_labels[priority] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </form>
+  </div>
+
+  <section class="notes-block">
+    <span class="eyebrow">Заметки</span>
+    <p>{{ client.notes }}</p>
+  </section>
+
+  <section class="timeline-block">
+    <span class="eyebrow">История записи</span>
+    <ol>
+      <li>Создано: {{ client.created_at }}</li>
+      <li>Обновлено: {{ client.updated_at }}</li>
+      <li>Текущий шаг: {{ client.next_action }}</li>
+    </ol>
+  </section>
+</article>
